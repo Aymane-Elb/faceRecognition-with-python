@@ -1,12 +1,23 @@
-import face_recognition
 import cv2
+import face_recognition
 
+cap = cv2.VideoCapture(0)
 
-webcam = cv2.VideoCapture(1)
 while True:
-    ret, frame = webcam.read()
-    print("retunr", ret)
-    cv2.imshow("webcam", frame)
+    ret, frame = cap.read()
+    if not ret:
+        break
 
-video_capture.release()
+    rgb = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
+    locs = face_recognition.face_locations(rgb)
+
+    for top, right, bottom, left in locs:
+        print("L,T,R,B =", left, top, right, bottom)
+        cv2.rectangle(frame, (left, top), (right, bottom), (0, 255, 0), 2)
+
+    cv2.imshow("webcam", frame)
+    if cv2.waitKey(1) & 0xFF == ord("q"):
+        break
+
+cap.release()
 cv2.destroyAllWindows()
