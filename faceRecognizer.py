@@ -14,7 +14,8 @@ while True:
     for top, right, bottom, left in locs:
         print("L,T,R,B =", left, top, right, bottom)
         cv2.rectangle(frame, (left, top), (right, bottom), (0, 255, 0), 2)
-
+    image = face_recognition.load_image_file("image.jpg")
+    face_landmarks_list = face_recognition.face_landmarks(image)
     cv2.imshow("webcam", frame)
     if cv2.waitKey(1) & 0xFF == ord("q"):
         break
